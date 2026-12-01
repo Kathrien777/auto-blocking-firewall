@@ -1,0 +1,13 @@
+log_file: /var/log/auth.log
+max_retry: 5          # failed logins allowed...
+find_time: 60         # ...inside this many seconds
+ban_time: 600         # first ban: 10 minutes
+repeat_multiplier: 2  # 10m -> 20m -> 40m ...
+max_ban_time: 86400   # never longer than 24h
+whitelist:            # add your own IP / office network here!
+  - 127.0.0.1/32
+  - ::1/128
+  - 192.168.1.0/24
+chain: AUTOBLOCK
+state_file: state.json
+audit_log: audit.jsonl
